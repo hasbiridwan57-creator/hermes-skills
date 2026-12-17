@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TTS VO</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#5d6877;--line:#d9dee5;--acc:#1f5fd1;--accink:#fff;--box:#eef1f5;--ok:#1f8f4e;--warn:#b4570a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--ink:#e8ecf1;--mute:#9aa6b5;--line:#2c3541;--acc:#6aa2ff;--accink:#0c1424;--box:#141a21;--ok:#4cc27f;--warn:#f0a35e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--ink:#e8ecf1;--mute:#9aa6b5;--line:#2c3541;--acc:#6aa2ff;--accink:#0c1424;--box:#141a21;--ok:#4cc27f;--warn:#f0a35e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.1rem;margin:0 0 2px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card,article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px}
+.note{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px;font-weight:600;font-size:.9rem}
+.row small{font-weight:400;color:var(--mute);margin-left:6px}
+button{font:inherit;font-size:.9rem;font-weight:600;border:0;border-radius:6px;padding:7px 14px;background:var(--acc);color:var(--accink);cursor:pointer;min-width:84px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.ok{background:var(--ok);color:#fff}
+pre{margin:0;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.95rem;overflow-x:auto}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+.bad{color:var(--warn);font-weight:600}
+.good{color:var(--ok);font-weight:600}
+.head{display:flex;align-items:center;gap:10px}
+.head input{width:20px;height:20px;flex:none}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var D=/*__DATA__*/null;
+var app=document.getElementById("app");
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fmt(s){s=Math.round(s);var m=Math.floor(s/60);return m?m+" mnt "+(s%60)+" dtk":s+" dtk"}
+function copy(txt,btn){
+  function done(){var o=btn.textContent;btn.textContent="Tersalin";btn.classList.add("ok");setTimeout(function(){btn.textContent=o;btn.classList.remove("ok")},1400)}
+  function fb(){var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="Gagal"}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else{fb()}
+}
+function block(parent,label,extra,txt){
+  var r=el("div","row"),sp=el("span",null,label),b=el("button",null,"Salin");
+  if(extra)sp.appendChild(el("small",null,extra));
+  b.type="button";b.onclick=function(){copy(txt,b)};
+  r.appendChild(sp);r.appendChild(b);parent.appendChild(r);parent.appendChild(el("pre",null,txt));
+}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+document.title=D.title;
+app.appendChild(el("h1",null,D.title));
+app.appendChild(el("p","sub","Model "+(D.model||"gemini-3.8-flash-tts")+" \u00b7 "+D.chunks.length+" potongan \u00b7 estimasi total "+fmt(D.report.total_secs)+" (perkiraan kasar)"));
+
+var R=D.report,rc=el("div","card");
+rc.appendChild(el("h2",null,"Cek kelengkapan"));
+rc.appendChild(el("p",R.match&&!R.problems.length?"good":"bad",R.match?"Semua kata naskah ada di potongan ("+R.chunk_words+" kata).":"Ada selisih antara naskah dan potongan."));
+rc.appendChild(el("p","note","Kata naskah asli: "+R.source_words+" \u00b7 naskah bersih: "+R.cleaned_words+" \u00b7 di potongan: "+R.chunk_words+". Selisih asli vs bersih wajar jika ada angka atau singkatan yang ditulis dengan kata."));
+if(R.problems.length||R.notes.length){var u=el("ul");R.problems.concat(R.notes).forEach(function(p){u.appendChild(el("li","bad",p))});rc.appendChild(u)}
+app.appendChild(rc);
+
+if(D.voices&&D.voices.length){
+  var vc=el("div","card");vc.appendChild(el("h2",null,"Rekomendasi voice"));
+  if(D.tone)vc.appendChild(el("p","note","Nada naskah: "+D.tone));
+  var vu=el("ul");D.voices.forEach(function(v){var li=el("li");li.appendChild(el("strong",null,v.name));li.appendChild(document.createTextNode(" \u2013 "+v.why));vu.appendChild(li)});
+  vc.appendChild(vu);
+  if(D.voice_test){block(vc,"Teks tes voice","coba di 2\u20133 voice sebelum generate semua",D.voice_test)}
+  app.appendChild(vc);
+}
+
+if(D.pronunciation&&D.pronunciation.length){
+  var pd=el("details","card"),ps=el("summary",null,"Ejaan yang diubah supaya tidak salah baca ("+D.pronunciation.length+")");
+  pd.appendChild(ps);var tw=el("div","table"),t=el("table"),hr=el("tr");
+  ["Di naskah","Ditulis untuk TTS"].forEach(function(h){hr.appendChild(el("th",null,h))});t.appendChild(hr);
+  D.pronunciation.forEach(function(p){var tr=el("tr");tr.appendChild(el("td",null,p.from));tr.appendChild(el("td",null,p.to));t.appendChild(tr)});
+  tw.appendChild(t);pd.appendChild(tw);app.appendChild(pd);
+}
+
+var same=D.style_mode!=="per_chunk";
+if(same){var sc=el("div","card");sc.appendChild(el("h2",null,"Style (sama di semua potongan)"));block(sc,"Style","tempel di kolom style tiap generate",D.base_style);app.appendChild(sc)}
+
+var gn=el("div","card");gn.appendChild(el("h2",null,"Boleh digabung saat generate"));
+gn.appendChild(el("p",null,"Beberapa potongan berurutan boleh ditempel sekaligus dalam satu kali generate (misalnya VO-01 sampai VO-04), asalkan voice dan Style-nya sama. Beri nama file urut sesuai isinya, misalnya VO1-4.wav, VO5-8.wav. Semua file nanti digabung otomatis dengan jeda natural di sambungannya."));
+app.appendChild(gn);
+
+D.chunks.forEach(function(c){
+  var a=el("article"),key="vo-tts:"+D.title+":"+c.id,h=el("div","head"),cb=el("input");
+  cb.type="checkbox";cb.setAttribute("aria-label","Sudah digenerate: "+c.id);cb.checked=store(key)==="1";
+  cb.onchange=function(){store(key,cb.checked?"1":"0")};
+  h.appendChild(cb);h.appendChild(el("h2",null,c.id+(c.label?" \u00b7 "+c.label:"")));a.appendChild(h);
+  a.appendChild(el("p","note",(c.note?c.note+" ":"")+"Centang kalau sudah digenerate."));
+  if(!same)block(a,"Style","",c.style||D.base_style);
+  block(a,"Teks",c.chars+" karakter \u00b7 \u00b1"+fmt(c.secs),c.text);
+  app.appendChild(a);
+});
+</script>
+</body>
+</html>

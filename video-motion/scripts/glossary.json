@@ -1,0 +1,10 @@
+{
+  "prompt": "Prompt", "prom": "Prompt", "promt": "Prompt",
+  "ai": "AI", "api": "API",
+  "deepseek": "DeepSeek", "deepsek": "DeepSeek",
+  "claude": "Claude", "chatgpt": "ChatGPT", "gemini": "Gemini",
+  "openai": "OpenAI", "anthropic": "Anthropic",
+  "harouter": "harouter.my.id", "haruter": "harouter.my.id", "harouter.my.id": "harouter.my.id",
+  "token": "token", "rag": "RAG", "qris": "QRIS", "krs": "QRIS",
+  "gpt": "GPT", "llama": "Llama", "qwen": "Qwen", "mistral": "Mistral"
+}

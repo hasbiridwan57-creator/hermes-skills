@@ -1,0 +1,9 @@
+{
+  "nama": "Nama Lembaga",
+  "singkatan": "NL",
+  "warna": ["#1f6f43", "#f2c14e", "#f7f3e8"],
+  "penutup": "Info ini dari Nama Lembaga. Yuk, ikut jaga satwa liar.",
+  "akun": ["@akunlembaga"],
+  "logo": "logo.png",
+  "catatan": "warna[0] = warna utama, warna[1] = aksen, warna[2] = latar terang. Logo diunggah terpisah sebagai PNG transparan; nama file harus sama dengan isi 'logo'."
+}

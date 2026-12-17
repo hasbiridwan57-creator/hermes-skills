@@ -1,0 +1,114 @@
+{
+  "deepseek": {
+    "file": "deepseek.svg",
+    "aliases": [
+      "deepseek",
+      "r1",
+      "v3",
+      "v3.1",
+      "v4"
+    ]
+  },
+  "openai": {
+    "file": "openai.svg",
+    "aliases": [
+      "openai",
+      "gpt",
+      "chatgpt",
+      "gpt-4",
+      "gpt-5",
+      "o1",
+      "o3"
+    ]
+  },
+  "anthropic": {
+    "file": "anthropic.svg",
+    "aliases": [
+      "anthropic"
+    ]
+  },
+  "claude": {
+    "file": "claude.svg",
+    "aliases": [
+      "claude",
+      "sonnet",
+      "opus",
+      "haiku"
+    ]
+  },
+  "google-gemini": {
+    "file": "google-gemini.svg",
+    "aliases": [
+      "gemini",
+      "google gemini",
+      "google-gemini",
+      "googlegemini",
+      "gemini 2.5",
+      "gemini 3",
+      "gemini"
+    ]
+  },
+  "meta": {
+    "file": "meta.svg",
+    "aliases": [
+      "meta",
+      "llama"
+    ]
+  },
+  "qwen": {
+    "file": "qwen.svg",
+    "aliases": [
+      "qwen",
+      "tongyi"
+    ]
+  },
+  "mistral": {
+    "file": "mistral.svg",
+    "aliases": [
+      "mistral",
+      "mistralai"
+    ]
+  },
+  "github": {
+    "file": "github.svg",
+    "aliases": [
+      "github"
+    ]
+  },
+  "python": {
+    "file": "python.svg",
+    "aliases": [
+      "python"
+    ]
+  },
+  "telegram": {
+    "file": "telegram.svg",
+    "aliases": [
+      "telegram"
+    ]
+  },
+  "vscode": {
+    "file": "vscode.svg",
+    "aliases": [
+      "vscode",
+      "visual studio code",
+      "visualstudiocode"
+    ]
+  },
+  "cursor": {
+    "file": "cursor.svg",
+    "aliases": [
+      "cursor"
+    ]
+  },
+  "harouter": {
+    "file": "harouter-logo-shot.png",
+    "aliases": [
+      "harouter",
+      "harouter.my.id",
+      "haruter",
+      "harouter dot my dot id"
+    ],
+    "note": "logo.svg di situs 404 di Vercel saat fetch (12 Des 2026); fallback = screenshot header situs live. Ganti dengan file logo resmi bila Hasbi menyediakannya."
+  }
+}
